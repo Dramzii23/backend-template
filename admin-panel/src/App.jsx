@@ -7,6 +7,7 @@ import ConnectionManager from './pages/ConnectionManager'
 import EntityGenerator from './pages/EntityGenerator'
 import APIExplorer from './pages/APIExplorer'
 import DockerExporter from './pages/DockerExporter'
+import FrontendGenerator from './pages/FrontendGenerator'
 import AppsManager from './pages/AppsManager'
 import './App.css'
 
@@ -26,6 +27,7 @@ function App() {
               <Route path="/generator" element={<EntityGenerator />} />
               <Route path="/api" element={<APIExplorer />} />
               <Route path="/docker" element={<DockerExporter />} />
+              <Route path="/frontend" element={<FrontendGenerator />} />
               <Route path="/apps" element={<AppsManager />} />
             </Routes>
           </main>

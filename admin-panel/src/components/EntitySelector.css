@@ -1,0 +1,117 @@
+.entity-selector {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.entity-selector h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.entity-selector-subtitle {
+  margin: 0 0 20px 0;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+.entity-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.entity-card {
+  padding: 18px 16px;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.entity-card:hover {
+  border-color: #bdc3c7;
+  background: #f5f6fa;
+}
+
+.entity-card.selected {
+  border-color: #3498db;
+  background: #ebf5fb;
+}
+
+.entity-card-checkbox {
+  margin-bottom: 8px;
+}
+
+.entity-card-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.entity-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.entity-card-fields {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.entity-selector-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.entity-selector-loading {
+  padding: 32px 16px;
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.entity-selector-loading .spinner {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.entity-selector-error {
+  padding: 16px;
+  text-align: center;
+  color: #e74c3c;
+  font-size: 14px;
+  background: #fdf0ef;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.entity-selector-error button {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid #e74c3c;
+  border-radius: 4px;
+  background: white;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.entity-selector-error button:hover {
+  background: #fdf0ef;
+}

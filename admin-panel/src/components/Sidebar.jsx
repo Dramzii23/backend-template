@@ -10,6 +10,7 @@ function Sidebar({ isOpen }) {
     { path: '/generator', label: 'Generador', icon: '⚙️' },
     { path: '/api', label: 'API Explorer', icon: '📡' },
     { path: '/docker', label: 'Docker Export', icon: '🐳' },
+    { path: '/frontend', label: 'Frontend', icon: '🖥️' },
     { path: '/apps', label: 'Apps', icon: '📦' },
   ]
 

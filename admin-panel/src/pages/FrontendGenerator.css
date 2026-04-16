@@ -1,0 +1,23 @@
+/* Frontend Generator */
+.frontend-generator-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.frontend-generator-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.frontend-generate-btn {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .frontend-generator-layout {
+    grid-template-columns: 1fr;
+  }
+}
