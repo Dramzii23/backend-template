@@ -10,6 +10,8 @@ const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const taskRoutes = require('./routes/taskRoutes');
 const healthRoutes = require('./routes/healthRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const productRoutes = require('./routes/productRoutes');
 
 /**
  * Initialize Express application
@@ -91,6 +93,12 @@ app.use('/api/users', userRoutes);
 
 // Task management routes (protected)
 app.use('/api/tasks', taskRoutes);
+
+// Admin panel routes (no auth, protected by CORS)
+app.use('/api/admin', adminRoutes);
+
+// Product management routes (protected)
+app.use('/api/products', productRoutes);
 
 // ============================================
 // Error Handling

@@ -1,0 +1,369 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.page-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-content p {
+  color: #7f8c8d;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.primary-btn {
+  background-color: #3498db;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+/* Entity Generator */
+.page-subtitle {
+  color: #7f8c8d;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.entity-message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.entity-message.success {
+  background: #eafaf1;
+  color: #27ae60;
+  border: 1px solid #27ae60;
+}
+
+.entity-message.error {
+  background: #fdedec;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+}
+
+/* Conflict Dialog */
+.conflict-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.conflict-dialog {
+  background: white;
+  border-radius: 10px;
+  padding: 28px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.conflict-dialog h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.conflict-dialog p {
+  margin: 0 0 12px 0;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.conflict-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.conflict-list li {
+  padding: 6px 10px;
+  background: #fef9e7;
+  border: 1px solid #f0e68c;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #7d6608;
+}
+
+.conflict-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.conflict-cancel-btn {
+  padding: 10px 20px;
+  background: #ecf0f1;
+  color: #2c3e50;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.conflict-cancel-btn:hover {
+  background: #d5dbdb;
+}
+
+.conflict-overwrite-btn {
+  padding: 10px 20px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.conflict-overwrite-btn:hover {
+  background: #c0392b;
+}
+
+/* API Explorer */
+.api-explorer-page {
+  max-width: 1400px;
+}
+
+.api-explorer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.api-explorer-header h1 {
+  margin-bottom: 0;
+}
+
+.api-explorer-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.api-explorer-token {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+.api-explorer-token-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+
+.api-explorer-token-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+}
+
+.api-explorer-token-input:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.api-explorer-token-clear {
+  background: none;
+  border: none;
+  color: #bdc3c7;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.api-explorer-token-clear:hover {
+  color: #e74c3c;
+}
+
+.api-explorer-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.api-explorer-left {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 220px);
+  display: flex;
+  flex-direction: column;
+}
+
+.api-explorer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .api-explorer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .api-explorer-left {
+    position: static;
+    max-height: 400px;
+  }
+}
+
+/* Connection Manager */
+.connection-manager-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .connection-manager-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Docker Exporter */
+.docker-exporter-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .docker-exporter-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Save to Apps inline prompt */
+.save-to-apps-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #eaf6ff;
+  border: 1px solid #3498db;
+  border-radius: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #2c3e50;
+  flex-wrap: wrap;
+}
+
+.save-to-apps-prompt label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.save-to-apps-prompt input {
+  padding: 6px 10px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 13px;
+  min-width: 160px;
+  flex: 1;
+}
+
+.save-to-apps-prompt input:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.save-to-apps-btn {
+  padding: 6px 14px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.save-to-apps-btn:hover {
+  background: #2980b9;
+}
+
+.save-to-apps-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.save-to-apps-dismiss {
+  background: none;
+  border: none;
+  color: #95a5a6;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+.save-to-apps-dismiss:hover {
+  color: #7f8c8d;
+}
+
+.save-to-apps-saved {
+  color: #27ae60;
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 8px;
+}

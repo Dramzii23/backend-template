@@ -31,7 +31,7 @@ services:
     container_name: backend-template-app
     restart: unless-stopped
     environment:
-      NODE_ENV: production
+      NODE_ENV: development
       PORT: 3000
       MONGODB_URI: mongodb://admin:password@mongodb:27017/backend-template?authSource=admin
       JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-change-this-in-production}
@@ -44,6 +44,8 @@ services:
       - "3000:3000"
     volumes:
       - ./logs:/app/logs
+      - ./src:/app/src
+      - ./server.js:/app/server.js
     depends_on:
       mongodb:
         condition: service_healthy
@@ -51,6 +53,28 @@ services:
       - backend-network
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # Admin Panel Service
+  admin:
+    build:
+      context: ./admin-panel
+      dockerfile: Dockerfile
+    container_name: backend-template-admin
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - backend-network
+    environment:
+      VITE_API_URL: http://backend:3000
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5173', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
       interval: 30s
       timeout: 10s
       retries: 3

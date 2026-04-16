@@ -1,0 +1,196 @@
+.app-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  min-height: 200px;
+}
+
+.app-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: #7f8c8d;
+}
+
+.app-list-empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.app-list-empty p {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+}
+
+.app-list-empty-hint {
+  font-size: 13px !important;
+  color: #bdc3c7;
+}
+
+.app-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-list-item {
+  border: 1px solid #ecf0f1;
+  border-radius: 6px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.app-list-item:hover {
+  border-color: #3498db;
+  background: #f8faff;
+}
+
+.app-list-item.active {
+  border-color: #3498db;
+  background: #ebf5fb;
+}
+
+.app-list-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.app-list-item-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.app-list-item-status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.app-list-item-status.active {
+  background: #eafaf1;
+  color: #27ae60;
+}
+
+.app-list-item-status.archived {
+  background: #f5f5f5;
+  color: #95a5a6;
+}
+
+.app-list-item-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #95a5a6;
+  margin-bottom: 10px;
+}
+
+.app-list-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.app-list-action-btn {
+  padding: 5px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.app-list-action-btn.export:hover {
+  border-color: #3498db;
+  color: #3498db;
+  background: #ebf5fb;
+}
+
+.app-list-action-btn.delete:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+  background: #fdedec;
+}
+
+/* Confirmation Dialog */
+.app-list-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.app-list-confirm-dialog {
+  background: white;
+  border-radius: 10px;
+  padding: 28px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.app-list-confirm-dialog h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+.app-list-confirm-dialog p {
+  margin: 0 0 20px 0;
+  color: #7f8c8d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app-list-confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.app-list-confirm-cancel {
+  padding: 10px 20px;
+  background: #ecf0f1;
+  color: #2c3e50;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.app-list-confirm-cancel:hover {
+  background: #d5dbdb;
+}
+
+.app-list-confirm-delete {
+  padding: 10px 20px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.app-list-confirm-delete:hover {
+  background: #c0392b;
+}

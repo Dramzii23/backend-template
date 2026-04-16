@@ -29,44 +29,37 @@ A professional, reusable Node.js/Express backend template with layered architect
 
 ```
 backend-template/
-├── src/
-│   ├── config/              # Configuration files
-│   │   ├── database.js      # MongoDB connection
-│   │   └── logger.js        # Winston logger setup
-│   ├── controllers/         # HTTP request handlers
-│   │   ├── AuthController.js
-│   │   └── UserController.js
-│   ├── services/            # Business logic
-│   │   ├── AuthService.js
-│   │   └── UserService.js
-│   ├── repositories/        # Data access layer
-│   │   └── UserRepository.js
-│   ├── models/              # Mongoose schemas
-│   │   └── User.js
-│   ├── middleware/          # Express middleware
-│   │   ├── auth.js          # JWT verification
-│   │   ├── errorHandler.js  # Global error handling
-│   │   └── validator.js     # Joi validation
-│   ├── routes/              # API routes
-│   │   ├── authRoutes.js
-│   │   ├── userRoutes.js
-│   │   └── healthRoutes.js
-│   ├── utils/               # Utility functions
-│   │   ├── AppError.js      # Custom error class
-│   │   └── responses.js     # Response formatting
-│   ├── validators/          # Joi schemas
-│   │   ├── authSchemas.js
-│   │   └── userSchemas.js
-│   └── app.js               # Express app setup
-├── logs/                    # Application logs
-├── .env.example             # Environment variables template
-├── .gitignore               # Git ignore rules
-├── .dockerignore             # Docker ignore rules
-├── Dockerfile               # Docker image definition
+├── backend/                 # Backend API
+│   ├── src/
+│   │   ├── config/          # Configuration files
+│   │   ├── controllers/     # HTTP request handlers
+│   │   ├── services/        # Business logic
+│   │   ├── repositories/    # Data access layer
+│   │   ├── models/          # Mongoose schemas
+│   │   ├── middleware/      # Express middleware
+│   │   ├── routes/          # API routes
+│   │   ├── utils/           # Utility functions
+│   │   ├── validators/      # Joi schemas
+│   │   └── app.js           # Express app setup
+│   ├── logs/                # Application logs
+│   ├── .env.example         # Environment variables template
+│   ├── Dockerfile           # Docker image definition
+│   ├── package.json         # Dependencies
+│   └── server.js            # Application entry point
+│
+├── admin-panel/             # Admin GUI
+│   ├── src/
+│   │   ├── components/      # React components
+│   │   ├── pages/           # Page components
+│   │   ├── App.jsx          # Main app component
+│   │   └── main.jsx         # Entry point
+│   ├── index.html           # HTML template
+│   ├── vite.config.js       # Vite configuration
+│   ├── package.json         # Dependencies
+│   └── README.md            # Admin panel docs
+│
 ├── docker-compose.yml       # Docker Compose configuration
-├── nodemon.json             # Nodemon configuration
-├── package.json             # Dependencies
-├── server.js                # Application entry point
+├── .gitignore               # Git ignore rules
 └── README.md                # This file
 ```
 
@@ -78,12 +71,12 @@ backend-template/
 - MongoDB (local or Atlas)
 - Docker & Docker Compose (optional)
 
-### Local Setup
+### Local Setup - Backend
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd backend-template
+   git clone https://github.com/Dramzii23/backend-template.git
+   cd backend-template/backend
    ```
 
 2. **Install dependencies**
@@ -109,9 +102,28 @@ backend-template/
 
    The server will start on `http://localhost:3000`
 
+### Local Setup - Admin Panel
+
+1. **Navigate to admin-panel**
+   ```bash
+   cd admin-panel
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+   The admin panel will start on `http://localhost:5173`
+
 ### Docker Setup
 
-1. **Build and start services**
+1. **Build and start all services**
    ```bash
    docker-compose up -d
    ```
@@ -119,6 +131,7 @@ backend-template/
 2. **View logs**
    ```bash
    docker-compose logs -f backend
+   docker-compose logs -f admin
    ```
 
 3. **Stop services**
@@ -126,10 +139,9 @@ backend-template/
    docker-compose down
    ```
 
-4. **Stop and remove volumes**
-   ```bash
-   docker-compose down -v
-   ```
+4. **Access services**
+   - Backend API: `http://localhost:3000`
+   - Admin Panel: `http://localhost:5173`
 
 ## Environment Variables
 

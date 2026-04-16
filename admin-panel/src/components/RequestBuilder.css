@@ -1,0 +1,144 @@
+.request-builder {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.request-builder-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.request-builder-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.request-builder-header .route-method {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.request-builder-header .route-path {
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.request-section {
+  margin-bottom: 16px;
+}
+
+.request-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #95a5a6;
+  margin-bottom: 8px;
+}
+
+.kv-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+
+.kv-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.kv-row .kv-label {
+  flex: 0 0 120px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2c3e50;
+  font-family: 'Courier New', monospace;
+}
+
+.kv-add-btn {
+  background: none;
+  border: 1px dashed #bdc3c7;
+  color: #7f8c8d;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.kv-add-btn:hover {
+  border-color: #3498db;
+  color: #3498db;
+}
+
+.kv-remove-btn {
+  background: none;
+  border: none;
+  color: #bdc3c7;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.kv-remove-btn:hover {
+  color: #e74c3c;
+}
+
+.body-editor {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  background: #fafafa;
+}
+
+.body-editor:focus {
+  border-color: #3498db;
+  background: white;
+}
+
+.send-btn {
+  background: #3498db;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.send-btn:hover {
+  background: #2980b9;
+}
+
+.send-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}

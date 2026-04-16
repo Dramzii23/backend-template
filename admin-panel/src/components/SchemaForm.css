@@ -1,0 +1,124 @@
+.schema-form {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.schema-form-header {
+  margin-bottom: 20px;
+}
+
+.entity-name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 400px;
+}
+
+.entity-name-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.entity-name-group input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.entity-name-group input.entity-name-error {
+  border-color: #e74c3c;
+}
+
+.entity-name-error-msg {
+  color: #e74c3c;
+  font-size: 12px;
+}
+
+.entity-name-hint {
+  font-size: 12px;
+  color: #95a5a6;
+}
+
+.timestamps-note {
+  font-size: 12px;
+  color: #7f8c8d;
+  background: #eaf6ff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-top: 12px;
+  display: inline-block;
+}
+
+.schema-fields-section {
+  margin-top: 20px;
+}
+
+.schema-fields-section h3 {
+  font-size: 16px;
+  color: #2c3e50;
+  margin-bottom: 12px;
+}
+
+.schema-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.add-field-btn {
+  background: #ecf0f1;
+  color: #2c3e50;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.add-field-btn:hover {
+  background: #d5dbdb;
+}
+
+.preview-btn {
+  background: #3498db;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.preview-btn:hover {
+  background: #2980b9;
+}
+
+.preview-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.generate-btn {
+  background: #27ae60;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.generate-btn:hover {
+  background: #219a52;
+}
+
+.generate-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}

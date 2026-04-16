@@ -1,0 +1,107 @@
+.code-preview-panel {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.code-preview-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #2c3e50;
+  color: white;
+}
+
+.code-preview-panel-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.code-preview-panel-download {
+  padding: 6px 14px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.code-preview-panel-download:hover {
+  background: #219a52;
+}
+
+.code-preview-panel-download:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.code-preview-panel-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: #34495e;
+  border-bottom: 2px solid #2c3e50;
+}
+
+.code-preview-panel-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.code-preview-panel-tabs::-webkit-scrollbar-thumb {
+  background: #7f8c8d;
+  border-radius: 2px;
+}
+
+.code-panel-tab {
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  color: #bdc3c7;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.code-panel-tab:hover {
+  color: #ecf0f1;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.code-panel-tab.active {
+  color: #3498db;
+  border-bottom-color: #3498db;
+  background: rgba(52, 152, 219, 0.1);
+}
+
+.code-preview-panel-content {
+  background: #1e1e1e;
+  padding: 16px 20px;
+  overflow-x: auto;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.code-preview-panel-content pre {
+  margin: 0;
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4d4d4;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-preview-panel-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 14px;
+}

@@ -1,0 +1,108 @@
+.docker-mode-selector {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.docker-mode-selector h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.docker-mode-selector-subtitle {
+  margin: 0 0 20px 0;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+.docker-mode-cards {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.docker-mode-card {
+  flex: 1;
+  padding: 18px 16px;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.docker-mode-card:hover {
+  border-color: #bdc3c7;
+  background: #f5f6fa;
+}
+
+.docker-mode-card.active {
+  border-color: #3498db;
+  background: #ebf5fb;
+}
+
+.docker-mode-card-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.docker-mode-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.docker-mode-card-desc {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.docker-frontend-config {
+  border-top: 1px solid #ecf0f1;
+  padding-top: 20px;
+}
+
+.docker-frontend-config h4 {
+  margin: 0 0 14px 0;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.docker-form-group {
+  margin-bottom: 14px;
+}
+
+.docker-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.docker-form-group input,
+.docker-form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.docker-form-group input:focus,
+.docker-form-group select:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.docker-mode-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
