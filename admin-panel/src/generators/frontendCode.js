@@ -130,7 +130,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 function generateApp(entities) {
   const imports = [
-    "import { Routes, Route, Navigate } from 'react-router-dom';",
+    "import { useState, useEffect } from 'react';",
+    "import { Routes, Route, Navigate, useLocation } from 'react-router-dom';",
     "import Layout from './components/Layout';",
     "import Login from './pages/Login';",
     "import Register from './pages/Register';",
@@ -156,12 +157,17 @@ function generateApp(entities) {
   return `${imports.join('\n')}
 
 function App() {
-  const token = localStorage.getItem('token');
+  const location = useLocation();
+  const [token, setToken] = useState(localStorage.getItem('token'));
+
+  useEffect(() => {
+    setToken(localStorage.getItem('token'));
+  }, [location]);
 
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={token ? <Navigate to="/" /> : <Login />} />
+      <Route path="/register" element={token ? <Navigate to="/" /> : <Register />} />
       <Route element={<Layout />}>
         <Route path="/" element={token ? <Dashboard /> : <Navigate to="/login" />} />
 ${entityRoutes}
@@ -220,8 +226,10 @@ h1, h2, h3, h4 {
 function generateApiService(backendUrl) {
   return `import axios from 'axios';
 
+// In development, Vite proxy handles /api requests.
+// In production, set VITE_API_URL to the backend URL.
 const api = axios.create({
-  baseURL: '${backendUrl}',
+  baseURL: import.meta.env.VITE_API_URL || '',
 });
 
 api.interceptors.request.use((config) => {
