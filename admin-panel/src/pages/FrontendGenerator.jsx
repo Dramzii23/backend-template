@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Pages.css'
 import './FrontendGenerator.css'
 import useFrontendStore from '../stores/frontendStore'
 import useAppsStore from '../stores/appsStore'
+import useProjectStore from '../stores/projectStore'
+import { useTranslation } from '../i18n/useTranslation'
 import EntitySelector from '../components/EntitySelector'
 import CodePreviewPanel from '../components/CodePreviewPanel'
 import { createZip, downloadBlob } from '../utils/zipExport'
 
 function FrontendGenerator() {
+  const { t } = useTranslation()
   const entities = useFrontendStore((s) => s.entities)
   const selectedEntities = useFrontendStore((s) => s.selectedEntities)
   const generatedFiles = useFrontendStore((s) => s.generatedFiles)
@@ -20,14 +24,33 @@ function FrontendGenerator() {
 
   const saveApp = useAppsStore((s) => s.saveApp)
 
+  const getActiveProject = useProjectStore((s) => s.getActiveProject)
+  const activeProject = getActiveProject()
+
   const [exporting, setExporting] = useState(false)
   const [showSavePrompt, setShowSavePrompt] = useState(false)
   const [saveAppName, setSaveAppName] = useState('')
   const [savedToApps, setSavedToApps] = useState(false)
 
   useEffect(() => {
-    loadEntities()
-  }, [loadEntities])
+    if (activeProject) {
+      // Use project entities instead of fetching from backend API
+      const projectEntities = activeProject.entities || []
+      useFrontendStore.setState({
+        entities: projectEntities
+          .filter((e) => e.entityName !== 'Auth')
+          .map((e) => ({
+            name: e.entityName,
+            fields: e.fields || [],
+            fieldCount: e.fields?.length || 0,
+          })),
+        loading: false,
+      })
+    } else {
+      // No active project — load from backend API as usual
+      loadEntities()
+    }
+  }, [activeProject?.id, loadEntities])
 
   const handleGenerate = () => {
     generate()
@@ -70,10 +93,47 @@ function FrontendGenerator() {
 
   return (
     <div className="page">
-      <h1>Frontend Generator</h1>
+      <h1>{t('frontendGenerator.title')}</h1>
       <p style={{ color: '#7f8c8d', marginBottom: 20 }}>
-        Generate a complete React/Vite frontend project from your entity schemas.
+        {t('frontendGenerator.subtitle')}
       </p>
+
+      <div style={{
+        background: '#eaf6ff',
+        border: '1px solid #b8daff',
+        borderRadius: 6,
+        padding: '10px 14px',
+        marginBottom: 16,
+        fontSize: 13,
+        color: '#2c3e50',
+        lineHeight: 1.5,
+      }}>
+        <span>ℹ️ {t('frontendGenerator.infoNote')}</span>
+        <br />
+        <Link
+          to="/connections"
+          style={{
+            color: '#3498db',
+            textDecoration: 'none',
+            fontWeight: 500,
+            marginTop: 4,
+            display: 'inline-block',
+          }}
+        >
+          {t('frontendGenerator.crossLink')}
+        </Link>
+      </div>
+
+      {activeProject && (
+        <div className="entity-message" style={{ marginBottom: 16 }}>
+          📁 {t('frontendGenerator.usingProjectEntities', { name: activeProject.name })}
+          {activeProject.entities && activeProject.entities.length > 0 && (
+            <span style={{ marginLeft: 8, color: '#7f8c8d' }}>
+              ({activeProject.entities.length} {activeProject.entities.length === 1 ? t('projectManager.entities').replace(/s$/, '') : t('projectManager.entities')})
+            </span>
+          )}
+        </div>
+      )}
 
       {error && <div className="entity-message error">❌ {error}</div>}
 
@@ -100,6 +160,21 @@ function FrontendGenerator() {
       )}
       {savedToApps && <div className="save-to-apps-saved">✅ Saved to Apps</div>}
 
+      {showSavePrompt && (
+        <div style={{
+          background: '#eafaf1',
+          border: '1px solid #27ae60',
+          borderRadius: 6,
+          padding: '10px 14px',
+          marginBottom: 16,
+          fontSize: 13,
+          color: '#27ae60',
+          fontWeight: 500,
+        }}>
+          📋 {t('frontendGenerator.nextSteps')}
+        </div>
+      )}
+
       <div className="frontend-generator-layout">
         <div className="frontend-generator-left">
           <EntitySelector
@@ -114,7 +189,7 @@ function FrontendGenerator() {
             onClick={handleGenerate}
             disabled={selectedEntities.length === 0 || generating}
           >
-            {generating ? '⏳ Generating...' : '🚀 Generate Frontend'}
+            {generating ? `⏳ ${t('frontendGenerator.generating')}` : `🚀 ${t('frontendGenerator.generateButton')}`}
           </button>
         </div>
 

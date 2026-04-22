@@ -1,6 +1,29 @@
 import { useState, useEffect, useMemo } from 'react'
 import './RequestBuilder.css'
 
+const AUTO_FIELDS = new Set(['_id', 'createdAt', 'updatedAt', '__v'])
+
+const PLACEHOLDER_MAP = {
+  String: '',
+  Number: 0,
+  Boolean: false,
+  Date: '2024-01-01T00:00:00.000Z',
+  ObjectId: '<id>',
+}
+
+export function generateBodyTemplate(fields) {
+  if (!fields || fields.length === 0) return null
+  const filtered = fields.filter((f) => !AUTO_FIELDS.has(f.name))
+  if (filtered.length === 0) return null
+  const obj = {}
+  for (const field of filtered) {
+    obj[field.name] = PLACEHOLDER_MAP[field.type] !== undefined
+      ? PLACEHOLDER_MAP[field.type]
+      : ''
+  }
+  return JSON.stringify(obj, null, 2)
+}
+
 const METHOD_COLORS = {
   GET: '#27ae60',
   POST: '#3498db',
@@ -15,7 +38,7 @@ function extractPathParams(path) {
   return matches.map((m) => m.slice(1))
 }
 
-function RequestBuilder({ route, request, onUpdateRequest, onSend, loading }) {
+function RequestBuilder({ route, request, onUpdateRequest, onSend, loading, entitySchemas = [] }) {
   const [queryPairs, setQueryPairs] = useState([])
   const [headerPairs, setHeaderPairs] = useState([])
 
@@ -23,6 +46,18 @@ function RequestBuilder({ route, request, onUpdateRequest, onSend, loading }) {
     () => (route ? extractPathParams(route.path) : []),
     [route]
   )
+
+  // Find matching entity schema for the current route's resource
+  const matchingSchema = useMemo(() => {
+    if (!route?.resource || !entitySchemas || entitySchemas.length === 0) return null
+    const resource = route.resource.toLowerCase()
+    return entitySchemas.find((s) => {
+      const name = s.entityName.toLowerCase()
+      // Match singular (Product) or plural (Products) resource names
+      return resource === name || resource === name + 's' || resource === name + 'es'
+        || resource.startsWith(name)
+    }) || null
+  }, [route, entitySchemas])
 
   // Sync header pairs from request.headers when route changes
   useEffect(() => {
@@ -34,6 +69,18 @@ function RequestBuilder({ route, request, onUpdateRequest, onSend, loading }) {
     setHeaderPairs(pairs.length > 0 ? pairs : [])
     setQueryPairs([])
   }, [route])
+
+  // Auto-fill body when a POST/PUT/PATCH route is first selected (if body is empty and schema exists)
+  useEffect(() => {
+    if (!route || !request) return
+    const showBody = ['POST', 'PUT', 'PATCH'].includes(route.method)
+    if (showBody && !request.body && matchingSchema) {
+      const template = generateBodyTemplate(matchingSchema.fields)
+      if (template) {
+        onUpdateRequest('body', template)
+      }
+    }
+  }, [route, matchingSchema])
 
   if (!route) {
     return (
@@ -177,7 +224,21 @@ function RequestBuilder({ route, request, onUpdateRequest, onSend, loading }) {
       {/* Body */}
       {showBody && (
         <div className="request-section">
-          <div className="request-section-title">Request Body (JSON)</div>
+          <div className="request-section-title">
+            Request Body (JSON)
+            {matchingSchema && (
+              <button
+                className="kv-add-btn"
+                style={{ marginLeft: 8, display: 'inline' }}
+                onClick={() => {
+                  const template = generateBodyTemplate(matchingSchema.fields)
+                  if (template) onUpdateRequest('body', template)
+                }}
+              >
+                📋 Generar template
+              </button>
+            )}
+          </div>
           <textarea
             className="body-editor"
             placeholder='{ "key": "value" }'

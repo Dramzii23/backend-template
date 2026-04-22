@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import './Pages.css'
 import ConnectionForm from '../components/ConnectionForm'
 import CodePreviewPanel from '../components/CodePreviewPanel'
@@ -12,6 +13,7 @@ import {
 import useApiStore from '../stores/apiStore'
 import useConnectionStore from '../stores/connectionStore'
 import useAppsStore from '../stores/appsStore'
+import { useTranslation } from '../i18n/useTranslation'
 import { createZip, downloadBlob } from '../utils/zipExport'
 
 const generators = {
@@ -23,6 +25,7 @@ const generators = {
 }
 
 function ConnectionManager() {
+  const { t } = useTranslation()
   const routes = useApiStore((s) => s.routes)
   const loadRoutes = useApiStore((s) => s.loadRoutes)
   const createConnection = useConnectionStore((s) => s.createConnection)
@@ -35,6 +38,7 @@ function ConnectionManager() {
   const [showSavePrompt, setShowSavePrompt] = useState(false)
   const [saveAppName, setSaveAppName] = useState('')
   const [savedToApps, setSavedToApps] = useState(false)
+  const [infoCollapsed, setInfoCollapsed] = useState(false)
 
   useEffect(() => {
     if (routes.length === 0) loadRoutes()
@@ -52,6 +56,7 @@ function ConnectionManager() {
       setCurrentConfig(config)
       setSaveAppName(config.projectName || '')
       setShowSavePrompt(true)
+      setInfoCollapsed(true)
     } finally {
       setGenerating(false)
     }
@@ -82,12 +87,88 @@ function ConnectionManager() {
     }
   }
 
+  const hasGenerated = generatedFiles !== null
+
   return (
     <div className="page">
-      <h1>Gestor de Conexiones</h1>
+      <h1>{t('connectionManager.title')}</h1>
       <p style={{ color: '#7f8c8d', marginBottom: 20 }}>
-        Conecta tus frontends al backend generando código cliente listo para usar.
+        {t('connectionManager.subtitle')}
       </p>
+
+      <div style={{
+        background: '#f8f9fa',
+        border: '1px solid #e0e0e0',
+        borderRadius: 8,
+        marginBottom: 20,
+        overflow: 'hidden',
+      }}>
+        <button
+          onClick={() => setInfoCollapsed(!infoCollapsed)}
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '12px 16px',
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            fontSize: 15,
+            fontWeight: 600,
+            color: '#2c3e50',
+            textAlign: 'left',
+          }}
+        >
+          <span>{infoCollapsed ? '▶' : '▼'} {t('connectionManager.infoTitle')}</span>
+          <span style={{ fontSize: 12, color: '#95a5a6', fontWeight: 400 }}>
+            {infoCollapsed ? t('connectionManager.show') : t('connectionManager.hide')}
+          </span>
+        </button>
+
+        {!infoCollapsed && (
+          <div style={{ padding: '0 16px 16px' }}>
+            <p style={{ color: '#555', fontSize: 14, margin: '0 0 12px', lineHeight: 1.5 }}>
+              {t('connectionManager.infoDescription')}
+            </p>
+
+            <div style={{
+              background: '#eaf6ff',
+              border: '1px solid #b8daff',
+              borderRadius: 6,
+              padding: '10px 14px',
+              marginBottom: 12,
+              fontSize: 13,
+              color: '#2c3e50',
+              lineHeight: 1.5,
+            }}>
+              <strong>{t('connectionManager.infoDifference')}</strong>
+            </div>
+
+            <div style={{ fontSize: 13, color: '#555', marginBottom: 12 }}>
+              <strong>{t('connectionManager.workflowTitle')}</strong>
+              <ol style={{ margin: '6px 0 0', paddingLeft: 20, lineHeight: 1.8 }}>
+                <li>{t('connectionManager.workflowStep1')}</li>
+                <li>{t('connectionManager.workflowStep2')}</li>
+                <li>{t('connectionManager.workflowStep3')}</li>
+              </ol>
+            </div>
+
+            <Link
+              to="/frontend"
+              style={{
+                display: 'inline-block',
+                fontSize: 13,
+                color: '#3498db',
+                textDecoration: 'none',
+                fontWeight: 500,
+              }}
+            >
+              {t('connectionManager.crossLink')}
+            </Link>
+          </div>
+        )}
+      </div>
 
       {showSavePrompt && (
         <div className="entity-message success">
@@ -111,6 +192,21 @@ function ConnectionManager() {
         </div>
       )}
       {savedToApps && <div className="save-to-apps-saved">✅ Saved to Apps</div>}
+
+      {hasGenerated && !showSavePrompt && (
+        <div style={{
+          background: '#eafaf1',
+          border: '1px solid #27ae60',
+          borderRadius: 6,
+          padding: '10px 14px',
+          marginBottom: 16,
+          fontSize: 13,
+          color: '#27ae60',
+          fontWeight: 500,
+        }}>
+          📋 {t('connectionManager.nextSteps')}
+        </div>
+      )}
 
       <div className="connection-manager-layout">
         <ConnectionForm onGenerate={handleGenerate} loading={generating} />

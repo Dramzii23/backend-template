@@ -12,6 +12,8 @@ const taskRoutes = require('./routes/taskRoutes');
 const healthRoutes = require('./routes/healthRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const productRoutes = require('./routes/productRoutes');
+const product2Routes = require('./routes/product2Routes');
+const product3Routes = require('./routes/product3Routes');
 
 /**
  * Initialize Express application

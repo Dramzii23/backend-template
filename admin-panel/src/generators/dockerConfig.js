@@ -81,11 +81,11 @@ COPY --chown=nodejs:nodejs . .
 USER nodejs
 
 # Expose port
-EXPOSE 3000
+EXPOSE \${PORT:-4000}
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \\
-  CMD node -e "require('http').get('http://localhost:3000/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+  CMD node -e "const p=process.env.PORT||4000;require('http').get('http://localhost:'+p+'/health',(r)=>{if(r.statusCode!==200)throw new Error(r.statusCode)})"
 
 # Start application
 CMD ["node", "server.js"]
@@ -105,20 +105,17 @@ export function generateBackendOnly(envVars = {}) {
 
   // docker-compose.yml – 2 services: backend + MongoDB
   const port = ev.PORT || '3000';
-  files['docker-compose.yml'] = `version: '3.8'
-
-services:
+  files['docker-compose.yml'] = `services:
   # MongoDB Service
   mongodb:
     image: mongo:latest
-    container_name: backend-mongodb
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: password
       MONGO_INITDB_DATABASE: backend-template
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
@@ -135,7 +132,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: backend-app
     restart: unless-stopped
     env_file:
       - .env
@@ -205,13 +201,13 @@ FROM node:18-alpine AS builder
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY ${fc.projectDir}/package*.json ./
 
 # Install dependencies
-RUN npm ci
+RUN npm install
 
 # Copy source code
-COPY . .
+COPY ${fc.projectDir}/ .
 
 # Build the application
 RUN ${fc.buildCommand}
@@ -269,20 +265,17 @@ CMD ["nginx", "-g", "daemon off;"]
 
   // docker-compose.yml – 3 services: MongoDB, backend, frontend
   const port = ev.PORT || '3000';
-  files['docker-compose.yml'] = `version: '3.8'
-
-services:
+  files['docker-compose.yml'] = `services:
   # MongoDB Service
   mongodb:
     image: mongo:latest
-    container_name: fullstack-mongodb
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: password
       MONGO_INITDB_DATABASE: backend-template
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongodb_data:/data/db
       - mongodb_config:/data/configdb
@@ -299,7 +292,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: fullstack-backend
     restart: unless-stopped
     env_file:
       - .env
@@ -332,12 +324,11 @@ services:
   # Frontend Service
   frontend:
     build:
-      context: ${fc.projectDir}
+      context: .
       dockerfile: Dockerfile.frontend
-    container_name: fullstack-frontend
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "4173:80"
     depends_on:
       backend:
         condition: service_healthy

@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react'
 import useEntityStore from '../stores/entityStore'
 import useAppsStore from '../stores/appsStore'
+import useProjectStore from '../stores/projectStore'
+import { useTranslation } from '../i18n/useTranslation'
 import adminApi from '../services/adminApi'
 import SchemaForm from '../components/SchemaForm'
 import CodePreview from '../components/CodePreview'
 import './Pages.css'
 
 function EntityGenerator() {
+  const { t } = useTranslation()
   const {
     preview,
     generating,
@@ -16,6 +19,8 @@ function EntityGenerator() {
   } = useEntityStore()
 
   const saveApp = useAppsStore((s) => s.saveApp)
+  const activeProjectId = useProjectStore((s) => s.activeProjectId)
+  const addEntityToProject = useProjectStore((s) => s.addEntityToProject)
 
   const [message, setMessage] = useState(null)
   const [showConflictDialog, setShowConflictDialog] = useState(false)
@@ -42,6 +47,9 @@ function EntityGenerator() {
       setMessage({ type: 'success', text: 'Entity generated successfully!' })
       loadEntities()
       const { schema } = useEntityStore.getState()
+      if (activeProjectId) {
+        addEntityToProject(schema)
+      }
       setSaveAppName(schema.entityName || '')
       setShowSavePrompt(true)
     } catch (error) {
@@ -74,6 +82,9 @@ function EntityGenerator() {
       useEntityStore.setState({ generating: false, preview: null })
       setMessage({ type: 'success', text: 'Entity generated successfully (files overwritten).' })
       loadEntities()
+      if (activeProjectId) {
+        addEntityToProject(schema)
+      }
       setSaveAppName(schema.entityName || '')
       setShowSavePrompt(true)
     } catch (error) {
@@ -95,9 +106,9 @@ function EntityGenerator() {
 
   return (
     <div className="page">
-      <h1>Entity Generator</h1>
+      <h1>{t('entityGenerator.title')}</h1>
       <p className="page-subtitle">
-        Define your entity schema and generate all 7 backend layer files automatically.
+        {t('entityGenerator.subtitle')}
       </p>
 
       {message && (

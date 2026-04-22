@@ -14,6 +14,9 @@
 // ---------------------------------------------------------------------------
 
 function toPlural(name) {
+  if (!name) {
+    throw new Error('toPlural: el nombre de entidad no puede ser undefined o vacío');
+  }
   if (name.endsWith('s') || name.endsWith('x') || name.endsWith('z') || name.endsWith('ch') || name.endsWith('sh')) {
     return name + 'es';
   }
@@ -24,10 +27,16 @@ function toPlural(name) {
 }
 
 function toCamelCase(name) {
+  if (!name) {
+    throw new Error('toCamelCase: el nombre de entidad no puede ser undefined o vacío');
+  }
   return name.charAt(0).toLowerCase() + name.slice(1);
 }
 
 function toKebabCase(name) {
+  if (!name) {
+    throw new Error('toKebabCase: el nombre de entidad no puede ser undefined o vacío');
+  }
   return name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 }
 
@@ -148,10 +157,10 @@ function generateApp(entities) {
   const entityRoutes = entities.map((entity) => {
     const name = entity.entityName;
     const plural = toCamelCase(toPlural(name));
-    return `          <Route path="/${plural}" element={<${name}List />} />
-          <Route path="/${plural}/new" element={<${name}Form />} />
-          <Route path="/${plural}/:id" element={<${name}Detail />} />
-          <Route path="/${plural}/:id/edit" element={<${name}Form />} />`;
+    return `          <Route path="/${plural}" element={token ? <${name}List /> : <Navigate to="/login" />} />
+          <Route path="/${plural}/new" element={token ? <${name}Form /> : <Navigate to="/login" />} />
+          <Route path="/${plural}/:id" element={token ? <${name}Detail /> : <Navigate to="/login" />} />
+          <Route path="/${plural}/:id/edit" element={token ? <${name}Form /> : <Navigate to="/login" />} />`;
   }).join('\n');
 
   return `${imports.join('\n')}

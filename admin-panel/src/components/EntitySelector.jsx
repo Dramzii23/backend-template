@@ -56,10 +56,10 @@ function EntitySelector({ entities, selectedEntities, onToggle, loading, error }
                     checked={isSelected}
                     onChange={() => onToggle(entity.name)}
                     onClick={(e) => e.stopPropagation()}
-                    aria-label={`Select ${entity.name}`}
+                    aria-label={`Select ${entity.name || 'Sin nombre'}`}
                   />
                 </div>
-                <div className="entity-card-name">{entity.name}</div>
+                <div className="entity-card-name">{entity.name || 'Sin nombre'}</div>
                 <div className="entity-card-fields">
                   {entity.fieldCount ?? entity.fields?.length ?? 0} fields
                 </div>

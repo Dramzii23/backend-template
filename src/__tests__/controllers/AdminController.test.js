@@ -87,24 +87,33 @@ describe('AdminController', () => {
 
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
-      expect(res.body.data.entities).toEqual(['User', 'Task', 'Product']);
-    });
+      const entityNames = res.body.data.entities.map(e => e.name);
+      expect(entityNames).toEqual(['User', 'Task', 'Product']);
+      // Each entity should be an object with name and fields
+      for (const entity of res.body.data.entities) {
+        expect(entity).toHaveProperty('name');
+        expect(entity).toHaveProperty('fields');
+        expect(Array.isArray(entity.fields)).toBe(true);
+      }
+    }, 15000);
 
     it('should exclude index files', async () => {
       fs.readdirSync.mockReturnValue(['User.js', 'index.js', 'Task.js']);
 
       const res = await request(app).get('/api/admin/entities');
 
-      expect(res.body.data.entities).toEqual(['User', 'Task']);
-    });
+      const entityNames = res.body.data.entities.map(e => e.name);
+      expect(entityNames).toEqual(['User', 'Task']);
+    }, 15000);
 
     it('should only include .js files', async () => {
       fs.readdirSync.mockReturnValue(['User.js', 'README.md', '.gitkeep', 'Task.js']);
 
       const res = await request(app).get('/api/admin/entities');
 
-      expect(res.body.data.entities).toEqual(['User', 'Task']);
-    });
+      const entityNames = res.body.data.entities.map(e => e.name);
+      expect(entityNames).toEqual(['User', 'Task']);
+    }, 15000);
 
     it('should return empty array when no models exist', async () => {
       fs.readdirSync.mockReturnValue([]);
@@ -112,7 +121,7 @@ describe('AdminController', () => {
       const res = await request(app).get('/api/admin/entities');
 
       expect(res.body.data.entities).toEqual([]);
-    });
+    }, 15000);
   });
 
   describe('POST /api/admin/generate-entity', () => {

@@ -51,6 +51,108 @@
   font-size: 14px;
 }
 
+.sidebar-active-project {
+  padding: 12px 20px;
+  margin: 10px 10px 0;
+  background-color: #2c3e50;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #3498db;
+  border-left: 3px solid #3498db;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Project Context Menu */
+.project-context-menu {
+  position: relative;
+  margin: 10px 10px 0;
+}
+
+.project-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: #2c3e50;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #ecf0f1;
+  cursor: pointer;
+  border-left: 3px solid #3498db;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-menu-trigger:hover {
+  background-color: #243342;
+}
+
+.project-menu-arrow {
+  font-size: 10px;
+  margin-left: 8px;
+  color: #95a5a6;
+  flex-shrink: 0;
+}
+
+.project-menu-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  background-color: #2c3e50;
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.project-menu-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #ecf0f1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.project-menu-item:hover {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.project-list-inline {
+  border-top: 1px solid #34495e;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.project-list-inline-item {
+  padding: 8px 14px 8px 24px;
+  font-size: 12px;
+  color: #bdc3c7;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.project-list-inline-item:hover {
+  background-color: #34495e;
+  color: #ecf0f1;
+}
+
+.project-list-inline-item.active {
+  color: #3498db;
+  font-weight: 600;
+}
+
+.project-list-inline-item.empty {
+  color: #7f8c8d;
+  cursor: default;
+  font-style: italic;
+}
+
 .sidebar-footer {
   position: absolute;
   bottom: 20px;

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import './RouteList.css'
 
 const METHOD_COLORS = {
@@ -10,6 +10,17 @@ const METHOD_COLORS = {
 }
 
 function RouteList({ routes, selectedRoute, onSelectRoute }) {
+  const [collapsedGroups, setCollapsedGroups] = useState(new Set())
+
+  const toggleGroup = (resource) => {
+    setCollapsedGroups(prev => {
+      const next = new Set(prev)
+      if (next.has(resource)) next.delete(resource)
+      else next.add(resource)
+      return next
+    })
+  }
+
   const grouped = useMemo(() => {
     const groups = {}
     for (const route of routes) {
@@ -36,10 +47,24 @@ function RouteList({ routes, selectedRoute, onSelectRoute }) {
         <h3>📡 Endpoints ({routes.length})</h3>
       </div>
       <div className="route-list-groups">
-        {Object.entries(grouped).map(([resource, resourceRoutes]) => (
-          <div key={resource} className="route-group">
-            <div className="route-group-title">{resource}</div>
-            {resourceRoutes.map((route, idx) => {
+        {Object.entries(grouped).map(([resource, resourceRoutes]) => {
+          const isCollapsed = collapsedGroups.has(resource)
+          const containsSelected = selectedRoute && resourceRoutes.some(
+            r => r.method === selectedRoute.method && r.path === selectedRoute.path
+          )
+          const showEndpoints = !isCollapsed || containsSelected
+
+          return (
+            <div key={resource} className="route-group">
+              <div
+                className="route-group-title"
+                onClick={() => toggleGroup(resource)}
+              >
+                <span className="route-group-toggle">{isCollapsed ? '▶' : '▼'}</span>
+                <span>{resource}</span>
+                <span className="route-group-badge">({resourceRoutes.length})</span>
+              </div>
+              {showEndpoints && resourceRoutes.map((route, idx) => {
               const isSelected =
                 selectedRoute &&
                 selectedRoute.method === route.method &&
@@ -62,8 +87,9 @@ function RouteList({ routes, selectedRoute, onSelectRoute }) {
                 </button>
               )
             })}
-          </div>
-        ))}
+            </div>
+          )
+        })}
       </div>
     </div>
   )

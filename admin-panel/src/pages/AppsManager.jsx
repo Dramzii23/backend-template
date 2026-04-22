@@ -4,8 +4,10 @@ import './AppsManager.css'
 import AppList from '../components/AppList'
 import AppDetail from '../components/AppDetail'
 import useAppsStore from '../stores/appsStore'
+import { useTranslation } from '../i18n/useTranslation'
 
 function AppsManager() {
+  const { t } = useTranslation()
   const apps = useAppsStore((s) => s.apps)
   const selectedApp = useAppsStore((s) => s.selectedApp)
   const loadApps = useAppsStore((s) => s.loadApps)
@@ -50,9 +52,9 @@ function AppsManager() {
     <div className="page">
       <div className="apps-manager-header">
         <div>
-          <h1>Apps Manager</h1>
+          <h1>{t('appsManager.title')}</h1>
           <p className="apps-manager-subtitle">
-            Manage your saved projects — view details, export, or import app configurations.
+            {t('appsManager.subtitle')}
           </p>
         </div>
         <div className="apps-manager-actions">
@@ -67,7 +69,7 @@ function AppsManager() {
             className="primary-btn"
             onClick={() => fileInputRef.current?.click()}
           >
-            📥 Import App
+            📥 {t('appsManager.importApp')}
           </button>
         </div>
       </div>

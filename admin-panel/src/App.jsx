@@ -9,6 +9,7 @@ import APIExplorer from './pages/APIExplorer'
 import DockerExporter from './pages/DockerExporter'
 import FrontendGenerator from './pages/FrontendGenerator'
 import AppsManager from './pages/AppsManager'
+import ProjectManager from './pages/ProjectManager'
 import './App.css'
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
               <Route path="/docker" element={<DockerExporter />} />
               <Route path="/frontend" element={<FrontendGenerator />} />
               <Route path="/apps" element={<AppsManager />} />
+              <Route path="/projects" element={<ProjectManager />} />
             </Routes>
           </main>
         </div>

@@ -16,9 +16,16 @@ const useFrontendStore = create((set, get) => ({
     set({ loading: true, error: null });
     try {
       const res = await adminApi.get('/api/admin/entities');
-      const entityNames = res.data.data?.entities || res.data.entities || [];
+      const rawEntities = res.data.data?.entities || res.data.entities || [];
       set({
-        entities: entityNames.map((name) => ({ name })),
+        entities: rawEntities.map((entry) => {
+          // Handle both new format (object with name+fields) and old format (plain string)
+          if (typeof entry === 'string') {
+            return { name: entry, fields: [], fieldCount: 0 };
+          }
+          const fields = entry.fields || [];
+          return { name: entry.name, fields, fieldCount: fields.length };
+        }),
         loading: false,
       });
     } catch (err) {
